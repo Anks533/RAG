@@ -1,0 +1,2 @@
+Machine learning (ML) is a subfield of artificial intelligence (AI) where computers analyze data to identify patterns and make predictions without being explicitly programmed. 
+    Instead of relying on hard-coded rules, models "learn" from historical data to automate tasks like image recognition, forecasting, and decision-making 
