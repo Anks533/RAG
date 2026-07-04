@@ -21,7 +21,7 @@ def setup_pipeline(data_dir, persist_dir, force_recreate=False):
     embeddings = embedding_pipeline.embed_docs(chunks)
     
     # 4. Create vector store
-    vector_store = FAISSVectorStore(persist_dir=persist_dir, vector_dimension=embeddings.shape[1])
+    vector_store = FAISSVectorStore(persist_dir=persist_dir)
     
     # 5. Add embeddings to vector store
     metadatas = [{"text": chunk.page_content} for chunk in chunks]

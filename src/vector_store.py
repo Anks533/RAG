@@ -9,15 +9,12 @@ class FAISSVectorStore:
         os.makedirs(self.persist_dir, exist_ok=True)
         self.metadata = []
         self.index = None
-        self._init_index(vector_dimension)
-
-    def _init_index(self, dimension: int):
-        if self.index is None:
-            # Create a flat index (brute force)
-            self.index = faiss.IndexFlatL2(dimension) # L2 for Euclidean distance
 
     def add_embeddings(self, embeddings: np.ndarray, metadata: list[dict] = None):
         """Add embeddings to the FAISS index."""
+        if self.index is None:
+            # Create a flat index (brute force)
+            self.index = faiss.IndexFlatL2(embeddings.shape[1]) # L2 for Euclidean distanc
         self.index.add(embeddings)
         if metadata:
             self.metadata.extend(metadata)
@@ -45,13 +42,13 @@ class FAISSVectorStore:
         
     def search(self, query_embedding: np.ndarray, k: int = 5) -> list[dict]:
         """Search for the top k nearest neighbors."""
-        distances, indices = self.index.search(query_embedding, k)
+        D, I = self.index.search(query_embedding, k)
         results = []
-        for i in range(len(indices)):
+        for idx, dist in zip(I[0], D[0]):
             results.append({
-                "index": int(indices[i]),
-                "distance": float(distances[i]),
-                "metadata": self.metadata[int(indices[i])] if i < len(self.metadata) else None
+                "index": idx,
+                "distance": dist,
+                "metadata": self.metadata[idx] if idx < len(self.metadata) else None
             })
         return results
             

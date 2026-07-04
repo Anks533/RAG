@@ -52,6 +52,11 @@ class EmbeddingPipeline:
         embeddings = self.model.encode(texts, show_progress_bar=True)
         print(f"[INFO] Created {embeddings.shape} embeddings")
         return embeddings
+
+    def embed_query(self, query: str) -> np.ndarray:
+        """ Embed a query string """
+        return self.model.encode([query]).astype("float32")
+        
         
 
 ## Example usage
